@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amssymb,mathtools,booktabs,enumitem}
+\usepackage[margin=2.9cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dividing at-most-k-to-one maps without the axiom of choice},pdfauthor={Shaolun Zheng}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{step}{Step}[section]
+\renewcommand{\thestep}{\arabic{step}}
+
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFA}{\mathsf{ZFA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\OD}{\mathrm{OD}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\N}{\mathcal N}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Bins}{\mathrm{Bins}}
+\newcommand{\Jobs}{\mathrm{Jobs}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\dom}{dom}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\card}{\lvert}{\rvert}
+
+\title[Dividing at-most-$k$-to-one maps without choice]{Dividing at-most-$k$-to-one maps\\ without the axiom of choice}
+\author{Shaolun Zheng}
+\date{29 December 2026}
+\subjclass[2020]{Primary 03E25; Secondary 03E10, 03E35, 03E60}
+\keywords{axiom of choice, division by $n$, finite-to-one map, permutation model, symmetric extension, axiom of determinacy}
+
+\begin{document}
+
+\begin{abstract}
+In $\ZF$, an injection $n\times A\to n\times B$ yields an injection $A\to B$. Hu and Shen asked whether the same holds for maps under which every point has at most $k$ preimages. We show that it fails for all $n,k\ge 2$. More generally, let $c(n,m,k)$ be the least number $c$ for which $\ZF$ proves that every at-most-$k$-to-one map $n\times A\to m\times B$ yields an at-most-$c$-to-one map $A\to B$. For $k=1$ we have $c(n,m,1)=\ceil{m/n}$, as with choice. For $k\ge2$ we show that $c(n,m,k)=mk$, which is the bound obtained by ignoring all but one copy of~$A$; for $n,m\ge2$ this uses the consistency of $\ZF+\AD$. In permutation models the optimal bound is $k+\floor{(m-1)k/n}$.
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Origin and status of this paper.} The proofs in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author. The author set the task and asked for the general version. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Section~\ref{sec:checks} says which parts were verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/zf-division}.}}
+
+\section{Introduction}
+
+Dividing by a natural number without the axiom of choice is a classical theme. If $n\times A$ injects into $n\times B$ for some $n\ge1$, then $A$ injects into $B$, and this is provable in $\ZF$; see Conway and Doyle~\cite{ConwayDoyle} for the history and Doyle and Qiu~\cite{DoyleQiu} for a short proof. We call this the \emph{Bernstein--Lindenbaum division theorem}.
+
+Call a map \emph{at most $k$-to-one} if every point of its codomain has at most $k$ preimages. Injections are the case $k=1$. Hu and Shen asked the following \cite[Question~5.2]{HuShen}.
+
+\begin{question}[Hu--Shen]\label{q:hs}
+Does $\ZF$ prove that for all sets $A,B$ and all positive integers $n,k$, if there is an at-most-$k$-to-one map $n\times A\to n\times B$, then there is an at-most-$k$-to-one map $A\to B$?
+\end{question}
+
+They point out that $k=1$ is the division theorem. We show that the answer is negative for every $n,k\ge2$, and we determine how badly division fails.
+
+\begin{definition}
+For $n,m,k\ge1$ let $c(n,m,k)$ be the least $c$ such that $\ZF$ proves: for all sets $A,B$, if there is an at-most-$k$-to-one map $n\times A\to m\times B$, then there is an at-most-$c$-to-one map $A\to B$.
+\end{definition}
+
+If $f$ is such a map, then sending $a$ to the $B$-coordinate of $f(0,a)$ is at most $mk$-to-one. So $c(n,m,k)\le mk$, and we call $mk$ the \emph{trivial bound}: it uses one copy of $A$ and ignores the other $n-1$. Throughout we assume that $\ZF$ is consistent. Our main results are the following.
+
+\begin{theorem}\label{thm:perm}
+Let $n,k\ge2$ and $m\ge1$. It is consistent with $\ZF$ that there are sets $A,B$ and an at-most-$k$-to-one map $f\colon n\times A\to m\times B$ such that every map $A\to B$ has a point with at least $k+\floor{(m-1)k/n}$ preimages.
+\end{theorem}
+
+For $m=n$ the number in Theorem~\ref{thm:perm} is $2k-\ceil{k/n}$, which is larger than $k$. This answers Question~\ref{q:hs} negatively for all $n,k\ge2$.
+
+\begin{theorem}\label{thm:two}
+Let $k\ge2$. It is consistent with $\ZF$ that there are sets $A,B$ and an exactly $k$-to-one map $f\colon2\times A\to2\times B$ such that every map $A\to B$ has a point with at least $2k$ preimages.
+\end{theorem}
+
+\begin{theorem}\label{thm:upper}
+Let $\V$ be a permutation model over a model of $\ZFA+\AC$, let $n,m,k\ge1$, and let $f\colon n\times A\to m\times B$ in $\V$ be at most $k$-to-one. Then $\V$ contains a map $A\to B$ that is at most $\bigl(k+\floor{(m-1)k/n}\bigr)$-to-one.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $n,m,k\ge2$ and assume that $\ZF+\AD$ is consistent. It is consistent with $\ZF$ that there are sets $A,B$ and an exactly $k$-to-one map $f\colon n\times A\to m\times B$ such that every map $A\to B$ has a point with at least $mk$ preimages.
+\end{theorem}
+
+The theory $\ZF+\AD$ is equiconsistent with $\ZFC$ plus infinitely many Woodin cardinals, by a theorem of Woodin; see Koellner and Woodin~\cite{KoellnerWoodin}. Together with the elementary facts in Section~\ref{sec:elementary}, we obtain the following picture.
+
+\begin{corollary}\label{cor:main}
+We have $c(n,m,1)=\ceil{m/n}$ for all $n,m\ge1$. If $\ZF+\AD$ is consistent, then $c(n,m,k)=mk$ for all $n,m\ge1$ and $k\ge2$. The equality $c(n,m,k)=mk$ needs only the consistency of $\ZF$ if $n=1$, or $m=1$, or $n=m=2$.
+\end{corollary}
+
+So as soon as points may be hit twice, additional copies of $A$ are of no use in $\ZF$. Table~\ref{tab:bounds} compares the optimal bounds in three settings.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Setting & Optimal bound & $n=m=3,\ k=2$\\
+\midrule
+Choice for families of sets of size at most $k$ & $\ceil{mk/n}$ & $2$\\
+Permutation models & $k+\floor{(m-1)k/n}$ & $3$\\
+$\ZF$, for $k\ge2$ & $mk$ & $6$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{Optimal bounds for maps $A\to B$ in three settings.}\label{tab:bounds}
+\end{table}
+
+\subsection*{The idea}
+Take $n=m=k=2$. For each index $i$ take two pairs of socks $P_i$ and $Q_i$. Let $B$ be the set of all socks, and let $A$ consist of all socks and of all mixed couples $(p,q)\in P_i\times Q_i$. The two copies of a couple $(p,q)$ go to $p$ and to $q$, with label $0$. The two copies of a sock $s$ both go to $s$, with label $1$. Every point of $2\times B$ is hit exactly twice. In a map $A\to B$ that respects the symmetries, a sock can only go into its own pair, and the four couples of index $i$ must all go to the same pair. They already hit both socks of that pair twice, so the socks themselves produce a third preimage.
+
+Theorem~\ref{thm:perm} makes this precise in a permutation model. Theorem~\ref{thm:upper} shows that permutation models cannot do better. Theorems~\ref{thm:two} and~\ref{thm:main} add a second obstruction: the socks are attached to the vertices of a graph, so that a good map $A\to B$ would select one end of every edge in a way that no definable selection can achieve.
+
+\subsection*{Notation}
+We identify $n$ with $\{0,\dots,n-1\}$. The first coordinate of a point of $n\times A$ or $m\times B$ is called its \emph{label}. The fibre of $g$ over $b$ is $g^{-1}(b)$.
+
+\section{Elementary bounds}\label{sec:elementary}
+
+\begin{proposition}\label{prop:elementary}
+Let $n,m,k\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:one} $c(n,m,1)=\ceil{m/n}$.
+\item\label{it:choice} Assume that every family of nonempty sets of size at most $k$ has a choice function. If there is an at-most-$k$-to-one map $n\times A\to m\times B$, then there is an at-most-$\ceil{mk/n}$-to-one map $A\to B$. This bound is optimal.
+\item\label{it:n1} $c(1,m,k)=mk$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the upper bound in \ref{it:choice} let $f\colon n\times A\to m\times B$ be at most $k$-to-one. A choice function on the nonempty subsets of the fibres of $f$ lets us enumerate each fibre by repeated choice. This gives an injection of $n\times A$ into $k\times(m\times B)$, and hence into $n\times(r\times B)$ with $r=\ceil{mk/n}$. By the division theorem $A$ injects into $r\times B$. Composing with the projection to $B$ gives an at-most-$r$-to-one map. For $k=1$ no choice is needed, which gives the upper bound in~\ref{it:one}.
+
+For the lower bounds let $\card A=mk$ and $\card B=n$. Then $n\times A$ has $k$ times as many elements as $m\times B$, so there is an exactly $k$-to-one map $n\times A\to m\times B$. Every map $A\to B$ has a fibre of size at least $\ceil{mk/n}$. This proves the rest of \ref{it:one} and~\ref{it:choice}, and the case $n=1$ together with the trivial bound gives~\ref{it:n1}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main} from the theorems]
+The case $k=1$ is Proposition~\ref{prop:elementary}\ref{it:one}. Let $k\ge2$. The upper bound is the trivial bound. For the lower bound use Proposition~\ref{prop:elementary}\ref{it:n1} if $n=1$, Theorem~\ref{thm:perm} if $n\ge2$ and $m=1$, Theorem~\ref{thm:two} if $n=m=2$, and Theorem~\ref{thm:main} in the remaining cases.
+\end{proof}
+
+\begin{remark}\label{rem:even}
+If $n=2q$ is even, then $q$ disjoint copies of the map in Theorem~\ref{thm:two} form an exactly $k$-to-one map $n\times A\to n\times B$ with the same $A$ and $B$. So $c(n,n,k)\ge2k$ for all even $n$ and $k\ge2$, assuming only that $\ZF$ is consistent.
+\end{remark}
+
+\section{A counterexample in a permutation model}\label{sec:perm}
+
+We prove Theorem~\ref{thm:perm}. Fix $n,k\ge2$ and $m\ge1$, and put
+\[
+s=\floor[\Big]{\frac{(m-1)k}{n}} .
+\]
+
+\subsection*{The model}
+Work in $\ZFA+\AC$ with a set of atoms $\{a(i,j,t): i\in\omega,\ j<n,\ t\in\Z/k\}$. Put $P(i,j)=\{a(i,j,t):t\in\Z/k\}$. Let $\GG$ be the group of all permutations of the atoms of the form
+\begin{equation}\label{eq:group}
+a(i,j,t)\longmapsto a\bigl(\sigma(i),\,j,\,t+u(i,j)\bigr),\qquad \sigma\in\Sym(\omega),\quad u\colon\omega\times n\to\Z/k .
+\end{equation}
+Let $\V$ be the permutation model given by $\GG$ and finite supports. In $\V$ define the following sets.
+\begin{itemize}
+\item $X_i$ is the set of all functions $x$ on $n$ with $x(j)\in P(i,j)$ for all $j<n$.
+\item $Y_{i,j}$ is the set of all restrictions $x\rest(n\setminus\{j\})$ with $x\in X_i$.
+\item $X=\bigcup_iX_i$ and $Y=\bigcup_{i,j}Y_{i,j}$. The sets $Y_{i,j}$ are pairwise disjoint because $n\ge2$.
+\item $A=X\cup(s\times Y)$ and $B=Y$.
+\end{itemize}
+The restriction map $X_i\to Y_{i,j}$ is surjective and exactly $k$-to-one.
+
+\subsection*{The map \texorpdfstring{$f$}{f}}
+For $j<n$, $x\in X$, $r<s$ and $y\in Y$ put
+\begin{equation}\label{eq:f}
+f(j,x)=\bigl(0,\;x\rest(n\setminus\{j\})\bigr),\qquad
+f\bigl(j,(r,y)\bigr)=\Bigl(1+\floor[\Big]{\frac{nr+j}{k}},\;y\Bigr).
+\end{equation}
+We have $nr+j<ns\le(m-1)k$, so the label is at most $m-1$. A point $(0,y)$ with $y\in Y_{i,j}$ has exactly $k$ preimages, namely $(j,x)$ for the $k$ extensions $x\in X_i$ of~$y$. A point $(l,y)$ with $l\ge1$ has at most $k$ preimages, because $nr+j$ determines $r$ and $j$ and has to lie in an interval of length $k$. So $f$ is at most $k$-to-one. Every element of $\GG$ fixes $f$, so $f\in\V$.
+
+\subsection*{Maps in the other direction}
+\begin{proposition}\label{prop:nogood}
+Every map $g\colon A\to B$ in $\V$ has a fibre of size at least $k+s$.
+\end{proposition}
+
+\begin{proof}
+We may assume that all fibres of $g$ are finite. Let $F\subset\omega$ be a finite set such that $g$ is fixed by every $\pi\in\GG$ that fixes all atoms with index in~$F$. Let $i\notin F$, and let $A_i$ and $B_i$ be the parts of $A$ and $B$ with index~$i$.
+
+\emph{Claim 1: $g[A_i]\subseteq B_i$.} Let $a\in A_i$ and suppose that $g(a)$ has index $i'\ne i$. If $i'\in F$, then exchanging $i$ with another index outside $F$ fixes $g$ and $g(a)$ but moves $a$. Infinitely many such exchanges give infinitely many preimages of $g(a)$, a contradiction. If $i'\notin F$, then exchanging $i'$ with a third index outside $F$ fixes $g$ and $a$ but moves $g(a)$, a contradiction.
+
+Let $H=(\Z/k)^n$ act on the atoms with index $i$ by rotating $P(i,j)$ by the $j$-th coordinate. These permutations fix all other atoms, so $g\rest A_i$ commutes with~$H$.
+
+\emph{Claim 2: for $r<s$ and $j<n$ the map $y\mapsto g(r,y)$ is a permutation of $Y_{i,j}$.} The stabiliser in $H$ of any point of $Y_{i,j}$ is the group $L_j$ of rotations of $P(i,j)$ alone. If $y\in Y_{i,j}$ and $g(r,y)\in Y_{i,j'}$, then $L_j\subseteq L_{j'}$, and hence $j=j'$ since $k\ge2$. As $H$ acts transitively on $Y_{i,j}$, the map is onto $Y_{i,j}$. It is a bijection because $Y_{i,j}$ is finite.
+
+\emph{Claim 3: there is $j<n$ such that $g$ maps $X_i$ onto $Y_{i,j}$, exactly $k$-to-one.} The group $H$ is transitive on $X_i$, so $g[X_i]$ is one $H$-orbit in $B_i$, that is, one of the sets $Y_{i,j}$. All fibres of $g\rest X_i$ have the same size, which is $k^n/k^{n-1}=k$.
+
+For this $j$, every point of $Y_{i,j}$ has $k$ preimages in $X_i$ and one more in each of the $s$ copies of~$Y_{i,j}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:perm}]
+The sets $A$, $B$, $f$ and all maps $A\to B$ lie in $\mathcal P^{\alpha}(S)$ for the set $S$ of atoms and some small ordinal~$\alpha$. By the Jech--Sochor embedding theorem \cite[Theorem~6.1]{Jech}, there are a model of $\ZF$ and a set $\tilde S$ in it such that $\mathcal P^\alpha(S)$ in $\V$ is $\in$-isomorphic to $\mathcal P^\alpha(\tilde S)$ in that model. So the statement about $A$, $B$ and $f$ holds there too.
+\end{proof}
+
+\section{Two copies on each side}\label{sec:two}
+
+We prove Theorem~\ref{thm:two}. Fix $k\ge2$. The socks are now attached to the vertices of two-way infinite paths, and these paths have no definable direction.
+
+\subsection*{The model}
+Let $D=\langle a,b\mid a^2=b^2=1\rangle$ be the infinite dihedral group. Start with a model $M$ of $\ZFC$. Let
+\[
+I=\omega\times D\times\Z/k\times\omega .
+\]
+Force with the poset $\PP$ of finite partial functions into $\{0,1\}$ to add a generic function $G\colon\omega\times D\to\{0,1\}$ and mutually generic reals $c(z)\in2^\omega$ for $z\in I$. For $i\in\omega$, $d\in D$ and $t\in\Z/k$ put
+\begin{gather*}
+x(i,d)\in2^D,\quad x(i,d)(e)=G(i,ed),\\
+S(i,d,t)=\{c(i,d,t,l):l\in\omega\},\qquad P\bigl(x(i,d)\bigr)=\{S(i,d,t):t\in\Z/k\}.
+\end{gather*}
+We call the sets $S(i,d,t)$ socks. By genericity, all $x(i,d)$ are distinct and all $c(z)$ are distinct.
+
+Let $\GG$ be the group of all permutations of $I$ of the form
+\begin{equation}\label{eq:group2}
+(i,d,t,l)\longmapsto\bigl(\sigma(i),\;d\,\delta(i),\;t+\rho(i,d),\;\tau_{i,d,t}(l)\bigr),
+\end{equation}
+where $\sigma$ and all $\tau_{i,d,t}$ are permutations of $\omega$, $\delta\colon\omega\to D$ and $\rho\colon\omega\times D\to\Z/k$. Such a permutation $\pi$ acts on $\PP$ by moving $(i,d)$ to $(\sigma(i),d\,\delta(i))$ in the domain of the part for $G$, and $z$ to $\pi z$ in the part for the reals $c(z)$. On names it moves $x(i,d)$ to $x(\sigma(i),d\,\delta(i))$ and $S(i,d,t)$ to $S(\sigma(i),d\,\delta(i),t+\rho(i,d))$. Let $\N$ be the symmetric extension given by $\GG$ and finite supports $E\subset I$. It contains the set $\{x(i,d)\}$, the map $x\mapsto P(x)$ on it, and the action of $D$ given by $u\cdot x(i,d)=x(i,ud)$, since $(u\cdot x)(e)=x(eu)$ and right and left multiplication commute.
+
+\subsection*{The map \texorpdfstring{$f$}{f}}
+Join each $x$ to $a\cdot x$ by an edge of colour~$a$ and to $b\cdot x$ by an edge of colour~$b$. For fixed $i$ the points $x(i,d)$ form a two-way infinite path $L_i$ whose edges alternate in colour. For an edge $e=\{x,y\}$ let $A_e$ be the set of all functions $\alpha$ on $e$ with $\alpha(x)\in P(x)$ and $\alpha(y)\in P(y)$. Let $A$ be the set of all pairs $(e,\alpha)$ with $\alpha\in A_e$, and let $B=\bigcup_xP(x)$.
+
+The points $x(i,d)$ are reals, so we can order the ends of an edge, $e=\{x_0<x_1\}$. Put
+\[
+f\bigl(j,(e,\alpha)\bigr)=\bigl(\text{colour of }e,\;\alpha(x_j)\bigr)\qquad(j<2),
+\]
+where the two colours are identified with the labels $0$ and $1$. Given a colour and a sock $S\in P(x)$, the edge $e$ of this colour at $x$ and the position $j$ of $x$ in $e$ are determined, and exactly $k$ functions $\alpha\in A_e$ satisfy $\alpha(x)=S$. So $f$ is exactly $k$-to-one, and $f\in\N$.
+
+\subsection*{Maps in the other direction}
+Suppose towards a contradiction that some condition $p$ forces that $g\colon A\to B$ is a map in $\N$ all of whose fibres have fewer than $2k$ elements. Let $E$ be a finite support of (a name for) $g$, and let $F$ be the finite set of indices $i$ that occur in $E$. Every $\pi\in\GG$ that acts trivially on all quadruples with $i\in F$ fixes~$g$. We use the following principle several times. If $q\le p$ forces a statement about $g$ and some named objects, and if $\pi$ fixes $g$ and $\pi q$ is compatible with $q$, then $q\cup\pi q$ also forces the statement with the named objects moved by~$\pi$.
+
+Fix $i\notin F$ and an edge $e$ of $L_i$.
+
+\begin{step}\label{st:edge}
+\emph{If $\alpha\in A_e$, then $g(e,\alpha)\in P(x)$ for an end $x$ of $e$.} Suppose that $q\le p$ forces $g(e,\alpha)=S(i',d',v)$, where $x(i',d')$ is not an end of~$e$.
+
+If $i'\notin F$, let $\pi$ rotate the socks at $(i',d')$ by $1$ and move the finitely many $l$ mentioned there by $q$ to new places. Then $\pi$ fixes $g$ and $(e,\alpha)$, and $\pi q$ is compatible with $q$. So $q\cup\pi q$ forces $g(e,\alpha)$ to be both $S(i',d',v)$ and $S(i',d',v+1)$. These socks are different because $k\ge2$, a contradiction.
+
+If $i'\in F$, choose $2k$ indices outside $F\cup\{i\}$ that $q$ does not mention. For each of them let $\pi$ exchange it with $i$ and change nothing else. The union of $q$ and these $2k$ images of $q$ is a condition. It forces $2k$ different elements of $A$ to have the value $S(i',d',v)$, a contradiction.
+\end{step}
+
+\begin{step}
+\emph{The map $g$ sends $\{e\}\times A_e$ onto $P(x)$ for one end $x$ of $e$, exactly $k$-to-one.} Let $q\le p$ force $g(e,\alpha)=S\in P(x)$. For $(r,r')\in(\Z/k)^2$ let $\pi_{r,r'}$ rotate the socks at the two ends $x,y$ of $e$ by $r$ and $r'$, and move the numbers $l$ mentioned there by $q$ to pairwise disjoint places. The conditions $\pi_{r,r'}q$ are pairwise compatible, and each $\pi_{r,r'}$ fixes~$g$. Their union forces the whole map $g\rest(\{e\}\times A_e)$: rotating $\alpha(y)$ does not change the value, and rotating $\alpha(x)$ by $r$ rotates the value by~$r$. So every sock in $P(x)$ has exactly $k$ preimages in $\{e\}\times A_e$. Write $h(e)=x$.
+\end{step}
+
+\begin{step}
+\emph{If $e\ne e'$ are edges of $L_i$, then $h(e)\ne h(e')$.} Otherwise every sock in $P(h(e))$ has $2k$ preimages.
+\end{step}
+
+\begin{step}
+\emph{The contradiction.} Every edge of the two-way infinite path $L_i$ picks one of its ends, and no vertex is picked twice. If one edge picks its right end, then so do all edges to the right of it, and similarly on the left. So either all edges pick in the same direction, or exactly one vertex of $L_i$ is not picked and all edges point away from it.
+
+For $\delta\in D$ let $\pi_\delta$ map $(i,d,t,l)$ to $(i,d\delta,t,l)$ and fix all other quadruples. Then $\pi_\delta$ fixes $g$, and hence it fixes $h$. If $C\subset D$ is the finite set of all $d$ such that $q$ mentions $(i,d)$, then $\pi_\delta q$ is compatible with $q$ whenever $C\delta\cap C=\emptyset$, so for all but finitely many $\delta$. The permutation $d\mapsto d\delta$ is an automorphism of the path without fixed points. If $\delta$ has even length, it is a translation. If $\delta$ has odd length, it is a reflection and reverses the direction of the path.
+
+Suppose that $q\le p$ forces $x(i,d)$ to be the only vertex of $L_i$ that is not picked. For almost all $\delta\neq1$, the condition $q\cup\pi_\delta q$ forces the same of $x(i,d\delta)\ne x(i,d)$, a contradiction. Suppose that $q\le p$ forces that all edges of $L_i$ pick in the same direction, and that $q$ decides this direction. Choose $\delta$ of odd length with $\pi_\delta q$ compatible with $q$. Then $q\cup\pi_\delta q$ forces both directions, a contradiction.
+\end{step}
+
+This proves Theorem~\ref{thm:two}.\qed
+
+\section{The optimal bound in permutation models}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $\GG_0$ be the group of all permutations in $\GG$ that fix $A$, $B$ and $f$. It belongs to the normal filter that defines $\V$. Write $f(i,a)=(\lambda_i(a),\varphi_i(a))$ for $i<n$. Each $\varphi_i\colon A\to B$ commutes with $\GG_0$, and each label function $\lambda_i$ is constant on $\GG_0$-orbits.
+
+We now work in the outer model, where choice holds. Let $\alpha$ be a $\GG_0$-orbit of $A$ and let $i<n$. Then $\varphi_i[\alpha]$ is a $\GG_0$-orbit $\beta$ of $B$, and by symmetry every $b\in\beta$ has the same number $w(\alpha,i)$ of preimages under $\varphi_i\rest\alpha$. These preimages all give the same label, so $1\le w(\alpha,i)\le k$. For a fixed orbit $\beta$ of $B$ and $b\in\beta$, the sum of $w(\alpha,i)$ over all pairs $(\alpha,i)$ with $\varphi_i[\alpha]=\beta$ counts the points $(i,a)$ with $f(i,a)\in m\times\{b\}$. So this sum is at most~$mk$.
+
+For each $\beta$ list the pairs $(\alpha,i)$ with $\varphi_i[\alpha]=\beta$ so that their weights $w_1\ge w_2\ge\dots$ decrease, and cut the list into consecutive slots of $n$ pairs, where the last slot may be shorter. Consider the bipartite multigraph in which every pair $(\alpha,i)$ joins the orbit $\alpha$ to the slot containing the pair. Every $\alpha$ has degree $n$ and every slot has degree at most $n$. So any finite set of orbits $\alpha$ has at least as many neighbouring slots. By Hall's theorem, which holds for infinite graphs of this kind because every $\alpha$ has finite degree, we can assign to every $\alpha$ a slot of its own. This selects one $i(\alpha)<n$ for every $\alpha$, such that every slot contains at most one selected pair.
+
+Define $g(a)=\varphi_{i(\alpha)}(a)$ for $a\in\alpha$. Then $g$ commutes with $\GG_0$, so $g\in\V$. For $b\in\beta$ the number of preimages of $b$ under $g$ is at most the sum of the first weights of the slots of~$\beta$. For $r\ge1$ the weight $w_{rn+1}$ is at most each of the $n$ weights $w_{(r-1)n+2},\dots,w_{rn+1}$. Hence
+\[
+\card{g^{-1}(b)}\le w_1+w_{n+1}+w_{2n+1}+\cdots\le w_1+\frac{mk-w_1}n=\frac{mk}n+w_1\Bigl(1-\frac1n\Bigr)\le k+\frac{(m-1)k}n .
+\]
+The left side is an integer.
+\end{proof}
+
+By Theorem~\ref{thm:perm} this bound is optimal for $n,k\ge2$. For $n=1$ or $k=1$ it is $mk$ or $\ceil{m/n}$, and is optimal by the finite examples in Proposition~\ref{prop:elementary}. The theorem also shows that Theorems~\ref{thm:two} and~\ref{thm:main} cannot be proved with permutation models over a ground model with choice.
+
+\section{The trivial bound is optimal}\label{sec:main}
+
+We prove Theorem~\ref{thm:main}. Fix $n,m,k\ge2$.
+
+\subsection{Trees without a fair choice}
+
+Let $\Gamma=\Z/m$ and $\Delta=\Z/n$, and let $\Pi=\Gamma*\Delta$ be their free product. Let $K$ be a set of $m+n-1$ colours. Let $Y$ be the set of all $x\colon\Pi\to K$ such that
+\begin{equation}\label{eq:rule}
+x(su)\ne x(u)\qquad\text{for all }u\in\Pi\text{ and all }s\in(\Gamma\cup\Delta)\setminus\{1\}.
+\end{equation}
+The group $\Pi$ acts on $Y$ by $(u\cdot x)(w)=x(wu)$. By \eqref{eq:rule} no element of $(\Gamma\cup\Delta)\setminus\{1\}$ fixes a point of~$Y$.
+
+We call the points of $Y$ \emph{flags}, the $\Gamma$-orbits \emph{bins} and the $\Delta$-orbits \emph{jobs}. Every bin has exactly $m$ flags and every job exactly $n$. We view $Y$ as a bipartite multigraph: its vertices are the bins and jobs, and every flag is an edge that joins its bin to its job. The components correspond to the $\Pi$-orbits. Let $X\subseteq Y$ be the set of flags with trivial stabiliser in $\Pi$. A component is a tree if and only if it lies in $X$. Indeed, the orbit of $x\in X$ gives the Bass--Serre tree of $\Pi$. If $u\cdot x=x$ with $u\ne1$, then $u$ is not conjugate to an element of $\Gamma\cup\Delta$, so its cyclically reduced form yields a closed walk without backtracking.
+
+\begin{definition}
+A \emph{fair choice} on a union of components picks exactly one flag from every job in such a way that no bin has all its $m$ flags picked.
+\end{definition}
+
+\begin{lemma}[$\ZF+\AD$]\label{lem:nofair}
+There is no fair choice on $Y$.
+\end{lemma}
+
+This is an instance of the method that Marks introduced for Borel sets \cite[Lemma~2.1 and Theorem~1.6]{Marks}. We give the argument in full, because under $\AD$ it applies to all sets and because our space $Y$ is slightly different.
+
+\begin{proof}
+Suppose that there is a fair choice, and let $P\subseteq Y$ be the set of picked flags. Every $u\in\Pi\setminus\{1\}$ is a reduced word. Let $\Pi_\Gamma$ and $\Pi_\Delta$ be the sets of those reduced words whose rightmost letter lies in $\Gamma$ and in $\Delta$, respectively. For each colour $c\in K$ let $\mathcal G_c$ be the following game. The players build a point $x\in Y$ with $x(1)=c$. In turn $r\ge1$ player~I chooses $x(u)$ for all $u\in\Pi_\Gamma$ of length $r$, and then player~II chooses $x(u)$ for all $u\in\Pi_\Delta$ of length~$r$. The players have to respect \eqref{eq:rule}. This is always possible: in turn $r$ a player has to colour, for certain $u$ of length $r-1$, the remaining elements of a coset $\Gamma u$ or $\Delta u$, and $\card K\ge\max(m,n)$. These cosets are pairwise disjoint, and each of them is coloured by one player, except that the root $1$ is given. Player~II wins if $x\in P$.
+
+In every turn there are finitely many possible moves, so $\AD$ applies, and one of the players has a winning strategy in $\mathcal G_c$. Since $\card K=m+n-1$, player~II has a winning strategy for at least $m$ colours, or player~I has one for at least $n$ colours.
+
+\emph{Case 1: player~II has winning strategies for $m$ colours.} Assign these colours $c_\gamma$ bijectively to the elements $\gamma\in\Gamma$, and fix a winning strategy for each. We construct $x\in Y$ such that for every $\gamma\in\Gamma$ the point $\gamma\cdot x$ is the result of a play of $\mathcal G_{c_\gamma}$ in which player~II follows the chosen strategy. Put $x(\gamma)=c_\gamma$. In the play for $\gamma\cdot x$ the word $w$ stands for the value $x(w\gamma)$. Let $w\in\Pi_\Gamma$ have length $r$ and rightmost letter $\gamma'$. If $r=1$, then $x(w\gamma)=x(\gamma'\gamma)=c_{\gamma'\gamma}$ is a root colour. If $r>1$, then $w=v\gamma'$ with $v\in\Pi_\Delta$ of length $r-1$, and $x(w\gamma)=x(v\gamma'\gamma)$ was chosen by player~II in turn $r-1$ of the play for $\gamma'\gamma\cdot x$. So the moves of player~I in turn $r$ of all $m$ plays are determined by what happened before, and then the strategies determine the moves of player~II. The moves of player~I are legal, because the root colours are distinct and because the moves of player~II in the other plays were legal. This defines $x\in Y$. All points $\gamma\cdot x$ lie in $P$, so the bin of $x$ has all its flags picked, a contradiction.
+
+\emph{Case 2: player~I has winning strategies for $n$ colours.} Exchange the roles of $\Gamma$ and $\Delta$. In turn $r$ player~I moves first, and the moves of player~II in turn $r$ are root colours or were made by player~I in turn $r-1$ of another play. We obtain $x\in Y$ with $\delta\cdot x\notin P$ for all $\delta\in\Delta$. So no flag of the job of $x$ is picked, a contradiction.
+\end{proof}
+
+\begin{lemma}[$\ZF$]\label{lem:extend}
+If there is a fair choice on all but finitely many components of $X$, then there is a fair choice on~$Y$.
+\end{lemma}
+
+\begin{proof}
+Flags are functions from the countable set $\Pi$ to a finite set. So they can be regarded as reals, and we can compare them in a fixed linear order.
+
+In each of the finitely many missing components of $X$ fix a bin as root. Every job picks the least of its flags that lead away from the root; there is one because $n\ge2$. Every bin has a job that is farther from the root because $m\ge2$, and this job does not pick the bin.
+
+It remains to treat the components in $Y\setminus X$. Each of them contains a cycle. Consider in each of these components the cycles of minimal length. A cycle is given by a finite set of flags, so by a point of a Polish space. As the multigraph is locally finite, every minimal cycle $\zeta$ meets only finitely many other minimal cycles. Colour $\zeta$ with the first set in a fixed enumeration of a countable basis that contains $\zeta$ but none of the other minimal cycles that meet it. Then cycles of the same colour are disjoint. Going through the countably many colours, add in each step all cycles of the current colour that are disjoint from the cycles chosen before. This defines in each component a nonempty family of pairwise disjoint minimal cycles. The order of the reals also gives a direction to each chosen cycle.
+
+Every job on a chosen cycle picks the flag that leads to the next bin on this cycle. Every other job picks the least flag that leads to a bin closer to the union of the chosen cycles. We check that no bin $\beta$ is full. If $\beta$ lies on a chosen cycle, then the job that follows $\beta$ on this cycle picks another flag. Otherwise let $\varepsilon$ be a job adjacent to $\beta$ that is closer to the chosen cycles than $\beta$. If $\varepsilon$ lies on a chosen cycle, it picks a bin on the cycle. If not, it picks a bin that is closer to the chosen cycles than $\varepsilon$. In both cases it does not pick $\beta$.
+\end{proof}
+
+\subsection{New subsets of an ordinal without new sets of reals}
+
+If $\ZF+\AD$ is consistent, then so is $\ZF+\AD+V=L(\R)$, because winning strategies are coded by reals. Let $W$ be a model of this theory. Let $\HOD$ be the class of hereditarily ordinal definable sets of $W$; it is a model of $\ZFC$. The family of all $\OD$ subsets of $\R\times\R$ has an $\OD$ well-order. Let $\lambda$ be the cardinality in $\HOD$ of its order type, and let $\kappa>\lambda^+$ be a regular cardinal of $\HOD$, where $\lambda^+$ is computed in $\HOD$. Let
+\[
+\Q=\bigl(2^{<\kappa}\bigr)^{\HOD}
+\]
+be the set of all functions in $\HOD$ from an ordinal below $\kappa$ to $\{0,1\}$, ordered by reverse inclusion.
+
+\begin{lemma}\label{lem:nonew}
+Let $d\in\omega$ and let $G$ be $\Q^d$-generic over $W$. Then every subset of $\R^W$ in $W[G]$ belongs to~$W$. In particular, forcing with $\Q^d$ adds no reals.
+\end{lemma}
+
+\begin{proof}
+Let $\dot s\in W$ be a $\Q^d$-name for a subset of $\R^W$. In $L(\R)$ every set is ordinal definable from a real. So there are a function $r\mapsto\dot s_r$ on $\R$, which is ordinal definable, and a real $r_0$ with $\dot s=\dot s_{r_0}$. (Any set $\dot s_r$ can be read as a name by ignoring those of its elements that are not of the right form.) For $q\in\Q^d$ let
+\[
+v(q)=\bigl\{(r,x)\in\R\times\R: q\text{ decides the statement }\check x\in\dot s_r\bigr\}.
+\]
+The map $q\mapsto v(q)$ is ordinal definable, and $q'\le q$ implies $v(q)\subseteq v(q')$. If $(r,x)\notin v(q)$, then some $q'\le q$ has $(r,x)\in v(q')$.
+
+We claim that the set of all $q$ with $v(q)=\R\times\R$ is dense. Let $q_0\in\Q^d$. Define a decreasing sequence by recursion. If $v(q_\xi)\ne\R\times\R$, let $q_{\xi+1}$ be the least $q'\le q_\xi$, in a fixed well-order of $\Q^d$ in $\HOD$, such that $v(q')\supsetneq v(q_\xi)$. At limits take unions. When we code $\OD$ subsets of $\R\times\R$ by ordinals, this recursion takes place in $\HOD$. The sets $v(q_{\xi+1})\setminus v(q_\xi)$ are nonempty, $\OD$ and pairwise disjoint, so the length of the recursion is less than $\lambda^+$. Since $\lambda^+<\kappa$ and $\kappa$ is regular in $\HOD$, the limits exist in $\Q^d$. So the recursion ends with some $q\le q_0$ with $v(q)=\R\times\R$.
+
+By density there is such a $q$ in $G$. It decides $\check x\in\dot s$ for every $x\in\R^W$. So the set named by $\dot s$ equals $\{x\in\R^W: q\forces\check x\in\dot s\}$, which belongs to~$W$.
+\end{proof}
+
+\subsection{The model and the map \texorpdfstring{$f$}{f}}\label{sub:model}
+
+Let $T=(\Z/k)^{n-1}$. For $r\in(\Z/k)^n$ and $j<n$ let $r^{[j]}\in T$ be $r$ with its $j$-th entry deleted. Let
+\[
+R=\bigl\{(r^{[0]},\dots,r^{[n-1]}):r\in(\Z/k)^n\bigr\}\le T^n .
+\]
+Since $n\ge2$, the group $R$ is isomorphic to $(\Z/k)^n$. For all $j<n$ and $t\in T$ there are exactly $k$ elements $r$ with $r^{[j]}=t$.
+
+Let $\Bins$ and $\Jobs$ be the sets of bins and jobs of $X$ in~$W$. List the flags of a job $e$ in increasing order, and let $\beta_0(e),\dots,\beta_{n-1}(e)$ be their bins. They are distinct because the components of $X$ are trees. We write $\beta\in e$ if $\beta$ is one of them.
+
+Put $I=\Bins\times T\times\omega$. Let $\PP$ be the poset of all finite partial functions from $I$ to $\Q$, where $p'\le p$ if $\dom p\subseteq\dom p'$ and $p'(z)\supseteq p(z)$ for all $z\in\dom p$. Forcing with $\PP$ over $W$ adds pairwise distinct sets $c(z)\subset\kappa$ for $z\in I$. Put
+\[
+S(\beta,t)=\{c(\beta,t,l):l\in\omega\}\qquad(\beta\in\Bins,\ t\in T).
+\]
+Again we call these sets socks.
+
+A map $\chi\colon\Bins\to T$ is \emph{compatible} if $(\chi(\beta_0(e)),\dots,\chi(\beta_{n-1}(e)))\in R$ for every job~$e$. Compatible maps form a group. Let $\GG$ be the group of all permutations of $I$ of the form
+\begin{equation}\label{eq:group3}
+(\beta,t,l)\longmapsto\bigl(\beta,\;t+\chi(\beta),\;\tau_{\beta,t}(l)\bigr),
+\end{equation}
+where $\chi$ is compatible and all $\tau_{\beta,t}$ are permutations of~$\omega$. Let $\N$ be the symmetric extension of $W$ given by $\GG$, acting on $\PP$ in the obvious way, and finite supports $E\subset I$. This is a model of $\ZF$; the proof does not use choice in the ground model, see for example Karagila~\cite{Karagila}.
+
+Let $B$ be the set of all socks. Let $A$ be the set of all pairs $(e,\alpha)$, where $e$ is a job and
+\[
+\alpha=\bigl(S(\beta_0(e),t_0),\dots,S(\beta_{n-1}(e),t_{n-1})\bigr)\quad\text{with }(t_0,\dots,t_{n-1})\in R .
+\]
+Write $A_e$ for the set of pairs in $A$ with first entry~$e$. Since $R$ is a group and the maps $\chi$ are compatible, $\GG$ fixes $A$ and $B$, and both belong to~$\N$. Put
+\[
+f\bigl(j,(e,\alpha)\bigr)=(c,\alpha_j)\qquad(j<n),
+\]
+where $c<m$ is the position of the $j$-th flag of $e$ among the $m$ flags of its bin. A label $c$ and a sock $S(\beta,t)$ determine a flag, and hence $e$ and $j$. Then exactly $k$ tuples $\alpha$ remain. So $f$ is exactly $k$-to-one, and $f\in\N$.
+
+\begin{lemma}\label{lem:chi}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:chi1} Let $e$ be a job and $\rho\in R$. There is a compatible $\chi$ with $(\chi(\beta_j(e)))_{j<n}=\rho$ that vanishes outside the component of~$e$.
+\item\label{it:chi2} Let $F$ be a finite set of bins. Let $H(F)$ be the finite set of bins that lie on the finite subtrees spanned by $F$ in the components of $X$, or belong to a job on them. Let $\beta'\notin H(F)$. Then there is a compatible $\chi$ that vanishes on $F$ and outside the component of $\beta'$, with $\chi(\beta')\ne0$.
+\item\label{it:chi3} Let $e$ be a job and let $\beta'\notin e$ be a bin in its component. Then there is a compatible $\chi$ that vanishes on all bins of $e$ and outside the component of~$e$, with $\chi(\beta')\neq0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose that $\chi$ is defined on a subtree and that a job $e'$ has exactly one bin $\beta_j(e')$ in it, with value $t$. To extend $\chi$ to $e'$ we choose one of the $k$ elements $r$ with $r^{[j]}=t$ and put $\chi(\beta_{j'}(e'))=r^{[j']}$ for all $j'<n$. Every component is a countable tree. So we can extend $\chi$ job by job from any starting point, and by always taking the least suitable $r$ we make no use of choice. This proves~\ref{it:chi1}.
+
+If the $j$-th entry of $r$ is not zero, then $r^{[j']}\ne0$ for all $j'\ne j$. We are free to choose this entry, because it does not occur in $r^{[j]}=t$. So whatever the value at the bin $\beta_j(e')$ is, we can make $\chi$ nonzero at all other bins of $e'$.
+
+For \ref{it:chi3} put $\chi=0$ on the bins of $e$, and choose nonzero values along the path from $e$ to $\beta'$. For \ref{it:chi2} suppose first that the component of $\beta'$ contains a bin in $F$. Put $\chi=0$ on $H(F)$ in this component. The path from the spanned subtree to $\beta'$ leaves $H(F)$ at some bin, and the next job on it has no other bin in $H(F)$. Choose nonzero values from there on. If the component of $\beta'$ contains no bin in $F$, use~\ref{it:chi1} for a job at $\beta'$.
+\end{proof}
+
+\subsection{Maps in the other direction}
+
+Suppose towards a contradiction that some $p\in\PP$ forces that $g\colon A\to B$ is a map in $\N$ all of whose fibres have fewer than $mk$ elements. Let $E\subset I$ be a finite support of a name for $g$ with $\dom p\subseteq E$, and let $F$ be the set of bins that occur in~$E$. Let $G\ni p$ be $\PP$-generic over~$W$. Call a component of $X$ \emph{untouched} if it contains no bin in~$F$.
+
+\setcounter{step}{0}
+\begin{step}
+\emph{Let $e$ be a job in an untouched component, and let $g(e,\alpha)=S(\beta',v)$. Then $\beta'\in e$ or $\beta'\in H(F)$.} Suppose not, and let $q\le p$ force this value. By Lemma~\ref{lem:chi} there is a compatible $\chi$ that vanishes on $F$ and on the bins of $e$, with $\chi(\beta')\ne0$: use~\ref{it:chi3} if $\beta'$ lies in the component of $e$, and \ref{it:chi2} otherwise. Choose permutations $\tau_{\beta,t}$ of $\omega$ that fix all $l$ with $(\beta,t,l)\in E$ and move all other $l$ with $(\beta,t',l)\in\dom q$ for some $t'$ to numbers that occur neither in $q$ nor in~$E$. The resulting $\pi\in\GG$ fixes $E$ pointwise, so it fixes $g$. It also fixes $(e,\alpha)$. The conditions $q$ and $\pi q$ agree on $E$, and their domains have no other common elements, so they are compatible. Then $q\cup\pi q$ forces $g(e,\alpha)$ to be both $S(\beta',v)$ and $S(\beta',v+\chi(\beta'))$, a contradiction.
+\end{step}
+
+\begin{step}
+\emph{For all jobs $e$ outside finitely many components, $g$ maps $A_e$ into the socks at bins of~$e$.} There are only finitely many socks at bins in $H(F)$, and each has fewer than $mk$ preimages. So only finitely many jobs $e$ in untouched components have an element whose value lies at a bin in $H(F)\setminus e$. Discard their components and the finitely many components that are not untouched.
+\end{step}
+
+\begin{step}
+\emph{For the remaining jobs $e$, there is a bin $\beta\in e$ such that $g$ maps $A_e$ onto the socks at $\beta$, exactly $k$-to-one.} Let $q\le p$ in $G$ force $g(e,\alpha)=S(\beta,v)$, where $\beta=\beta_j(e)$. For every $\rho\in R$ let $\chi_\rho$ be as in Lemma~\ref{lem:chi}\ref{it:chi1}, and combine it with permutations of $\omega$ that fix $E$ and move the other numbers mentioned in $q$ at the bins of the component of $e$ to places that are disjoint for different~$\rho$. This gives $\pi_\rho\in\GG$ that fix $g$, such that the conditions $\pi_\rho q$ are pairwise compatible. Their union forces $g(e,\pi_\rho\alpha)=S(\beta,v+\rho_j)$ for all $\rho\in R$. Such conditions are dense below $q$, so one of them lies in~$G$. Now $\pi_\rho\alpha$ runs through $A_e$ exactly once, and for every $t\in T$ exactly $k$ elements $\rho\in R$ satisfy $\rho_j=t$. This proves the claim. Let $h(e)$ be the flag of $e$ at $\beta$.
+\end{step}
+
+\begin{step}
+\emph{The map $h$ is a fair choice outside finitely many components.} If all $m$ flags of a bin $\beta$ were picked, then every sock at $\beta$ would have $k$ preimages in $A_e$ for each of the $m$ jobs $e$ at $\beta$. These jobs are distinct, so it would have $mk$ preimages, a contradiction.
+\end{step}
+
+\begin{step}
+\emph{The map $h$ belongs to $W$.} The map $h$ is defined from $g$ and $E$. So it has a name that is fixed by every $\pi\in\GG$ that fixes $E$ pointwise. Suppose that $q\le p$ forces a statement $z\in\dot h$ or $z\notin\dot h$ with $z\in W$. Then $q\rest E$ already forces it. Otherwise some $q'\le q\rest E$ forces the opposite. Take $\pi$ with $\chi=0$ and with permutations $\tau_{\beta,t}$ that fix $E$ and move $\dom q\setminus E$ away from $\dom q'$. On $E$ the condition $q'$ extends $\pi q$, and outside $E$ their domains are disjoint. So $\pi q$ and $q'$ are compatible, although they force opposite statements, a contradiction. So $h$ belongs to $W[G_E]$, where $G_E$ is the restriction of $G$ to $E$. This is generic for a finite power of $\Q$. As flags are reals, $h$ can be coded by a subset of $\R^W$, and Lemma~\ref{lem:nonew} gives $h\in W$.
+\end{step}
+
+So $W$ contains a fair choice on all but finitely many components of $X$. By Lemma~\ref{lem:extend} there is a fair choice on $Y$ in $W$, which contradicts Lemma~\ref{lem:nofair}. This proves Theorem~\ref{thm:main}.\qed
+
+\section{What was verified by computer}\label{sec:checks}
+
+The following formal proofs and test programs are available in the repository
+\begin{center}\url{https://github.com/shaolunzheng/zf-division}.\end{center}
+
+\begin{itemize}
+\item \emph{Theorem~\ref{thm:perm}.} The combinatorial core is formalized in Lean~4 and, separately, in Coq. The formal statements say that the map $f$ of \eqref{eq:f} is at most $k$-to-one and commutes with the group \eqref{eq:group}, and that every map $g\colon A\to B$ with a finite support has a point with at least $k+s$ preimages. The proofs have no gaps. The transfer from the permutation model to $\ZF$ by the Jech--Sochor theorem is not formalized.
+\item \emph{Theorem~\ref{thm:upper}.} The rounding argument was tested on more than $100\,000$ random instances.
+\item \emph{Lemma~\ref{lem:nofair}.} The combination of strategies was tested by solving all games for $2050$ random winning sets at finite depth.
+\item \emph{Lemma~\ref{lem:extend}.} The rule for components with cycles was tested on $400$ random graphs.
+\end{itemize}
+
+Theorem~\ref{thm:two}, Lemma~\ref{lem:nonew} and the rest of Section~\ref{sec:main} were only checked by hand. Tests on finite instances support an argument but do not prove it.
+
+\section{Open questions}
+
+\begin{question}
+Can the assumption in Theorem~\ref{thm:main} be weakened to the consistency of $\ZF$? By Theorem~\ref{thm:two} it can for $n=m=2$.
+\end{question}
+
+\begin{question}
+Fix $n,k\ge2$. Which weak form of the axiom of choice is equivalent over $\ZF$ to the statement that every at-most-$k$-to-one map $n\times A\to n\times B$ yields an at-most-$k$-to-one map $A\to B$? By Proposition~\ref{prop:elementary}, choice for families of nonempty sets of size at most $k$ is sufficient.
+\end{question}
+
+\begin{thebibliography}{9}
+
+\bibitem{ConwayDoyle}
+P.~G. Doyle and J.~H. Conway, \emph{Division by three}, preprint, 1994, \href{https://arxiv.org/abs/math/0605779}{arXiv:math/0605779}.
+
+\bibitem{DoyleQiu}
+P.~G. Doyle and C.~Qiu, \emph{Division by four}, preprint, 2015, \href{https://arxiv.org/abs/1504.01402}{arXiv:1504.01402}.
+
+\bibitem{HuShen}
+X.~Hu and G.~Shen, \emph{Boundedly finite-to-one functions}, Logic Journal of the IGPL (2025), \href{https://doi.org/10.1093/jigpal/jzae130}{doi:10.1093/jigpal/jzae130}, \href{https://arxiv.org/abs/2407.10183}{arXiv:2407.10183}.
+
+\bibitem{Jech}
+T.~J. Jech, \emph{The Axiom of Choice}, Studies in Logic and the Foundations of Mathematics, vol.~75, North-Holland, Amsterdam, 1973.
+
+\bibitem{Karagila}
+A.~Karagila, \emph{Iterating symmetric extensions}, J. Symb. Log. \textbf{84} (2019), no.~1, 123--159, \href{https://doi.org/10.1017/jsl.2018.73}{doi:10.1017/jsl.2018.73}.
+
+\bibitem{KoellnerWoodin}
+P.~Koellner and W.~H. Woodin, \emph{Large cardinals from determinacy}, in: Handbook of Set Theory, Springer, 2010, pp.~1951--2119, \href{https://doi.org/10.1007/978-1-4020-5764-9_24}{doi:10.1007/978-1-4020-5764-9\_24}.
+
+\bibitem{Marks}
+A.~S. Marks, \emph{A determinacy approach to Borel combinatorics}, J. Amer. Math. Soc. \textbf{29} (2016), no.~2, 579--600, \href{https://doi.org/10.1090/jams/836}{doi:10.1090/jams/836}.
+
+\end{thebibliography}
+
+\end{document}

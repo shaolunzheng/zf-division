@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Dividing at-most-k-to-one maps without the axiom of choice"
+abstract: "Proofs found by Claude, an AI model made by Anthropic. Not peer reviewed."
+authors:
+  - family-names: Zheng
+    given-names: Shaolun
+date-released: "2026-12-29"
+version: "0.2.0"
+url: "https://github.com/shaolunzheng/zf-division"
+keywords:
+  - axiom of choice
+  - set theory
+  - permutation models
+  - determinacy

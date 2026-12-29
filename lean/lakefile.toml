@@ -1,0 +1,11 @@
+name = "ZFDivision"
+version = "0.1.0"
+description = "Core of the counterexample to dividing at-most-k-to-one maps without choice"
+keywords = ["math", "set theory", "axiom of choice"]
+defaultTargets = ["ZFDivision"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "ZFDivision"
