@@ -8,6 +8,9 @@ authors:
 date-released: "2026-12-29"
 version: "0.2.0"
 url: "https://github.com/shaolunzheng/zf-division"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 keywords:
   - axiom of choice
   - set theory

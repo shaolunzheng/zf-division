@@ -62,3 +62,10 @@ python3 checks/division_checks.py            # Python 3, no packages needed
 python3 checks/general_checks.py
 cd paper && latexmk -pdf zf-division.tex     # rebuilds the PDF
 ```
+
+## Licence
+
+- Code (everything outside `paper/`): [Apache License 2.0](LICENSE)
+- Paper (everything in `paper/`): [Creative Commons Attribution 4.0](paper/LICENSE)
+
+Copyright 2026 Shaolun Zheng.
