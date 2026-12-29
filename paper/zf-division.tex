@@ -53,7 +53,7 @@
 \begin{document}
 
 \begin{abstract}
-In $\ZF$, an injection $n\times A\to n\times B$ yields an injection $A\to B$. Hu and Shen asked whether the same holds for maps under which every point has at most $k$ preimages. We show that it fails for all $n,k\ge 2$. More generally, let $c(n,m,k)$ be the least number $c$ for which $\ZF$ proves that every at-most-$k$-to-one map $n\times A\to m\times B$ yields an at-most-$c$-to-one map $A\to B$. For $k=1$ we have $c(n,m,1)=\ceil{m/n}$, as with choice. For $k\ge2$ we show that $c(n,m,k)=mk$, which is the bound obtained by ignoring all but one copy of~$A$; for $n,m\ge2$ this uses the consistency of $\ZF+\AD$. In permutation models the optimal bound is $k+\floor{(m-1)k/n}$.
+In $\ZF$, an injection $n\times A\to n\times B$ yields an injection $A\to B$. Hu and Shen asked whether the same holds for maps under which every point has at most $k$ preimages. We show that it fails for all $n,k\ge 2$. More generally, let $c(n,m,k)$ be the least number $c$ for which $\ZF$ proves that every at-most-$k$-to-one map $n\times A\to m\times B$ yields an at-most-$c$-to-one map $A\to B$. For $k=1$ we have $c(n,m,1)=\ceil{m/n}$, as with choice. For $k\ge2$ we show that $c(n,m,k)=mk$, which is the bound obtained by ignoring all but one copy of~$A$; for $n,m\ge2$ this uses the consistency of $\ZF+\AD$. We also show that this equality does not depend on $k$, and that it is equivalent to a statement about sets of reals. In permutation models the optimal bound is $k+\floor{(m-1)k/n}$.
 \end{abstract}
 
 \maketitle
@@ -103,7 +103,13 @@ The theory $\ZF+\AD$ is equiconsistent with $\ZFC$ plus infinitely many Woodin c
 We have $c(n,m,1)=\ceil{m/n}$ for all $n,m\ge1$. If $\ZF+\AD$ is consistent, then $c(n,m,k)=mk$ for all $n,m\ge1$ and $k\ge2$. The equality $c(n,m,k)=mk$ needs only the consistency of $\ZF$ if $n=1$, or $m=1$, or $n=m=2$.
 \end{corollary}
 
-So as soon as points may be hit twice, additional copies of $A$ are of no use in $\ZF$. Table~\ref{tab:bounds} compares the optimal bounds in three settings.
+So Question~\ref{q:hs} is settled assuming only the consistency of $\ZF$, by Theorem~\ref{thm:perm}. Determinacy is only used to find the exact value of $c(n,m,k)$. We do not know whether it is needed there, but we can say exactly what is needed. In Section~\ref{sec:main} we define a space $Y=Y_{n,m}$ of colourings of an infinite tree, and the notion of a \emph{fair choice} on it.
+
+\begin{theorem}\label{thm:equiv}
+Let $n,m,k\ge2$. Then $c(n,m,k)=mk$ if and only if $\ZF$ does not prove that $Y_{n,m}$ has a fair choice. In particular, whether $c(n,m,k)=mk$ holds does not depend on~$k$.
+\end{theorem}
+
+As soon as points may be hit twice, additional copies of $A$ are of no use in $\ZF$, by Corollary~\ref{cor:main}. Table~\ref{tab:bounds} compares the optimal bounds in three settings.
 
 \begin{table}[ht]
 \centering
@@ -288,11 +294,11 @@ By Theorem~\ref{thm:perm} this bound is optimal for $n,k\ge2$. For $n=1$ or $k=1
 
 \section{The trivial bound is optimal}\label{sec:main}
 
-We prove Theorem~\ref{thm:main}. Fix $n,m,k\ge2$.
+We prove Theorem~\ref{thm:main}. Fix $n,m,k\ge2$. The axiom $\AD$ is only used in Lemma~\ref{lem:nofair}.
 
 \subsection{Trees without a fair choice}
 
-Let $\Gamma=\Z/m$ and $\Delta=\Z/n$, and let $\Pi=\Gamma*\Delta$ be their free product. Let $K$ be a set of $m+n-1$ colours. Let $Y$ be the set of all $x\colon\Pi\to K$ such that
+Let $\Gamma=\Z/m$ and $\Delta=\Z/n$, and let $\Pi=\Gamma*\Delta$ be their free product. Let $K$ be a set of $m+n-1$ colours. Let $Y=Y_{n,m}$ be the set of all $x\colon\Pi\to K$ such that
 \begin{equation}\label{eq:rule}
 x(su)\ne x(u)\qquad\text{for all }u\in\Pi\text{ and all }s\in(\Gamma\cup\Delta)\setminus\{1\}.
 \end{equation}
@@ -433,24 +439,93 @@ Suppose towards a contradiction that some $p\in\PP$ forces that $g\colon A\to B$
 
 So $W$ contains a fair choice on all but finitely many components of $X$. By Lemma~\ref{lem:extend} there is a fair choice on $Y$ in $W$, which contradicts Lemma~\ref{lem:nofair}. This proves Theorem~\ref{thm:main}.\qed
 
+\section{What the proof really needs}\label{sec:equiv}
+
+We prove Theorem~\ref{thm:equiv}. We keep the notation $\Gamma$, $\Delta$, $\Pi$, $K$ and $Y=Y_{n,m}$ of Section~\ref{sec:main}. One direction is a remark on the proof in that section.
+
+\begin{proposition}\label{prop:noAD}
+Let $n,m,k\ge2$, and assume that $\ZF$ does not prove that $Y_{n,m}$ has a fair choice. Then the conclusion of Theorem~\ref{thm:main} holds.
+\end{proposition}
+
+\begin{proof}
+Let $W_0$ be a model of $\ZF$ in which $Y$ has no fair choice, and let $W$ be the class $L(\R)$ of $W_0$. The two models have the same reals, and hence the same space $Y$. So $Y$ has no fair choice in $W$ either, and $W$ satisfies $V=L(\R)$. The proof in Section~\ref{sec:main} uses $\AD$ only to show that there is no fair choice on $Y$. So it works for this~$W$.
+\end{proof}
+
+For the other direction we show that a fair choice on $Y$ helps with all sets $A$ and $B$. A \emph{set of reals} is a subset of $\omega^\omega$ in what follows. We identify $\omega\times\omega^\omega$ and similar sets with $\omega^\omega$.
+
+\begin{lemma}[$\ZF$]\label{lem:transfer}
+Suppose that there is a fair choice on $Y$. Let $\mathcal B$ and $\mathcal J$ be sets of reals and let $\theta\colon\mathcal B\times m\to\mathcal J\times n$ be injective. Then there is a function $j\colon\mathcal J\to n$ such that every $\beta\in\mathcal B$ has a label $c<m$ for which $\theta(\beta,c)=(\varepsilon,i)$ with $i\ne j(\varepsilon)$.
+\end{lemma}
+
+\begin{proof}
+First we make $\theta$ bijective. Attach a new point $(\sigma,\emptyset)$ to $\mathcal B$ for every $\sigma\in\mathcal J\times n$ that is not a value of $\theta$, and let $\theta((\sigma,\emptyset),0)=\sigma$. For every new point $\beta=(\sigma,w)$ of $\mathcal B$ and every $c$ with $1\le c<m$ attach a new point $\varepsilon=(\sigma,wc)$ to $\mathcal J$, and let $\theta(\beta,c)=(\varepsilon,0)$. For every new point $\varepsilon=(\sigma,wc)$ of $\mathcal J$ and every $i$ with $1\le i<n$ attach a new point $\beta=(\sigma,wci)$ to $\mathcal B$, and let $\theta(\beta,0)=(\varepsilon,i)$. Continue in this way. All new points consist of a real, a number and a finite sequence of numbers, so $\mathcal B$ and $\mathcal J$ are still sets of reals. The new $\theta$ is a bijection. If $j$ is as required for the new sets, then its restriction is as required for the old ones.
+
+Let $Z=\mathcal B\times m$. The generator of $\Gamma$ acts on $Z$ by $(\beta,c)\mapsto(\beta,c+1)$. The generator of $\Delta$ acts on $Z$ by $(\varepsilon,i)\mapsto(\varepsilon,i+1)$, if we use $\theta$ to identify $Z$ with $\mathcal J\times n$. This gives an action of $\Pi$ on~$Z$. Join $z,z'\in Z$ by an edge if $z'=sz$ for some $s\in(\Gamma\cup\Delta)\setminus\{1\}$. Every point of this graph has at most $m+n-2$ neighbours. As $Z$ is a set of reals, we can assign to each $z$ the first member of a fixed countable basis that contains $z$ and none of its neighbours. This is a colouring with countably many colours. Go through these colours one after the other, and give each point the least element of $K$ that none of its neighbours has yet. This defines a colouring $\kappa\colon Z\to K$ in which neighbours have different colours.
+
+For $z\in Z$ let $\Phi(z)\in K^\Pi$ be given by $\Phi(z)(u)=\kappa(uz)$. Then $\Phi(z)\in Y$, and $\Phi$ commutes with the action of~$\Pi$. A job of $Y$ has exactly $n$ flags. So for each $\varepsilon\in\mathcal J$ the $n$ points of $Z$ that belong to $\varepsilon$ are mapped bijectively onto a job of $Y$. Let $j(\varepsilon)$ be the number $i$ for which $\Phi$ maps the point $(\varepsilon,i)$ to the picked flag of this job. For $\beta\in\mathcal B$ the points $(\beta,c)$ with $c<m$ are mapped bijectively onto a bin of $Y$. One of the flags in this bin is not picked. This gives the required label~$c$.
+\end{proof}
+
+\begin{proposition}[$\ZF$]\label{prop:types}
+Let $n,m\ge2$ and $k\ge1$, and suppose that there is a fair choice on $Y_{n,m}$. If there is an at-most-$k$-to-one map $n\times A\to m\times B$, then there is an at-most-$(mk-1)$-to-one map $A\to B$.
+\end{proposition}
+
+\begin{proof}
+Let $f$ be the given map and write $f(i,a)=(\lambda_i(a),\varphi_i(a))$. Call $b\in B$ \emph{critical} if there are exactly $mk$ pairs $(i,a)$ with $\varphi_i(a)=b$ and they have different second entries. Consider any function $\iota\colon A\to n$ and the map $g(a)=\varphi_{\iota(a)}(a)$. It is at most $mk$-to-one, and it can only have $mk$ points in the fibre over $b$ if $b$ is critical and $\iota(a)=i$ for all $(i,a)$ with $\varphi_i(a)=b$. So we have to find $\iota$ such that every critical $b$ has a pair $(i,a)$ with $\varphi_i(a)=b$ and $\iota(a)\ne i$.
+
+We assign types to the points of $A$ and $B$ by recursion. Let $\tau_0(a)=0$ for $a\in A$. Let $\tau_0(b)$ be $1$ if $b$ is critical and $0$ otherwise. Let $\tau_{r+1}(a)$ be the sequence of the pairs $(\lambda_i(a),\tau_r(\varphi_i(a)))$ for $i<n$. Let $\tau_{r+1}(b)$ be the pair of $\tau_0(b)$ and the multiset of all triples $(i,\lambda_i(a),\tau_r(a))$ with $\varphi_i(a)=b$; this multiset has at most $mk$ elements. The values are hereditarily finite sets, so we can code them by natural numbers. By induction, $\tau_{r+1}(x)$ determines $\tau_r(x)$ for every point~$x$. Hence the types $\tau(a)=(\tau_r(a))_{r\in\omega}$ and $\tau(b)=(\tau_r(b))_{r\in\omega}$ are reals. They have two properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:type1} The type $\tau(a)$ and the number $i$ determine $\lambda_i(a)$ and $\tau(\varphi_i(a))$.
+\item\label{it:type2} The type $\tau(b)$ determines the multiset of all triples $(i,\lambda_i(a),\tau(a))$ with $\varphi_i(a)=b$. Indeed, for every $r$ it determines the multiset of the triples $(i,\lambda_i(a),\tau_r(a))$. Since $\tau_r(a)$ determines the first $r+1$ terms of the sequence $\tau(a)$, and since the multiset is finite, this is enough.
+\end{enumerate}
+
+Let $\mathcal B$ be the set of types of critical points and let $\mathcal J$ be the set of types of points of~$A$. If $b$ is critical, then every label $c<m$ occurs exactly $k$ times among the pairs $(i,a)$ with $\varphi_i(a)=b$, because $f$ is at most $k$-to-one. Let $\theta(\tau(b),c)$ be the lexicographically least pair $(\tau(a),i)$ for which $f(i,a)=(c,b)$. This is well defined by~\ref{it:type2}, and $\theta\colon\mathcal B\times m\to\mathcal J\times n$ is injective by~\ref{it:type1}. Take $j$ as in Lemma~\ref{lem:transfer} and let $\iota(a)=j(\tau(a))$.
+
+Let $b$ be critical. There is a label $c$ such that $\theta(\tau(b),c)=(\varepsilon,i)$ with $i\ne j(\varepsilon)$. By the definition of $\theta$ there is a point $a$ of type $\varepsilon$ with $f(i,a)=(c,b)$. So $\varphi_i(a)=b$ and $\iota(a)=j(\varepsilon)\ne i$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv}]
+If $\ZF$ proves that $Y_{n,m}$ has a fair choice, then $c(n,m,k)\le mk-1$ by Proposition~\ref{prop:types}. Otherwise $c(n,m,k)=mk$ by Proposition~\ref{prop:noAD} and the trivial bound.
+\end{proof}
+
+By Theorem~\ref{thm:two}, it is consistent relative to $\ZF$ alone that $Y_{2,2}$ has no fair choice.
+
+\begin{remark}\label{rem:mono}
+If $Y_{n,m}$ has a fair choice and $n'\ge n$, $m'\ge m$, then $Y_{n',m'}$ has a fair choice, provably in $\ZF$. To see this, number the flags in every bin and every job of $Y_{n',m'}$, starting with the least flag and following the generator of the group. Keep only those flags whose number is less than $m$ in the bin and less than $n$ in the job. Apply Lemma~\ref{lem:transfer} to the set $\mathcal B$ of all bins in which the flags with numbers $0,\dots,m-1$ have all been kept. Let every job pick the flag given by~$j$. A bin in $\mathcal B$ has a flag that is not picked by the choice of~$j$. Any other bin has a flag whose number in its job is at least $n$, and such a flag is not picked.
+\end{remark}
+
+\begin{remark}\label{rem:sinkless}
+Orient every picked flag from its job to its bin, and every other flag from its bin to its job. In this way a fair choice becomes an orientation of the graph in which every vertex has an outgoing edge. Such \emph{sinkless orientations} are studied in descriptive combinatorics and in distributed computing. For Borel sets they are excluded by the method of Marks~\cite{Marks}, which uses Borel determinacy. Grebík and Vidnyánszky~\cite{GrebikVidnyanszky} construct acyclic Borel graphs of bounded degree and large Borel chromatic number without determinacy, but they do not know whether the optimal result of Marks on Borel chromatic numbers can be proved without it.
+\end{remark}
+
 \section{What was verified by computer}\label{sec:checks}
 
 The following formal proofs and test programs are available in the repository
 \begin{center}\url{https://github.com/shaolunzheng/zf-division}.\end{center}
 
+\subsection*{Formal proofs}
+These proofs are written in Lean~4 and have no gaps. The first item was also proved separately in Coq.
 \begin{itemize}
-\item \emph{Theorem~\ref{thm:perm}.} The combinatorial core is formalized in Lean~4 and, separately, in Coq. The formal statements say that the map $f$ of \eqref{eq:f} is at most $k$-to-one and commutes with the group \eqref{eq:group}, and that every map $g\colon A\to B$ with a finite support has a point with at least $k+s$ preimages. The proofs have no gaps. The transfer from the permutation model to $\ZF$ by the Jech--Sochor theorem is not formalized.
+\item \emph{Theorem~\ref{thm:perm}.} The map $f$ of \eqref{eq:f} is at most $k$-to-one and commutes with the group \eqref{eq:group}, and every map $g\colon A\to B$ with a finite support has a point with at least $k+s$ preimages.
+\item \emph{Theorem~\ref{thm:upper}.} The last estimate in the proof: if the weights decrease, are at most $k$ and have a sum of at most $mk$, then $w_1+w_{n+1}+w_{2n+1}+\cdots\le k+\floor{(m-1)k/n}$.
+\item \emph{Lemma~\ref{lem:nofair}.} If the games $\mathcal G_c$ for a set $P$ are determined, then $P$ is not the set of picked flags of a fair choice on~$Y$. Determinacy is a hypothesis of the formal theorem.
+\item \emph{Theorem~\ref{thm:main}.} The map $f$ of Section~\ref{sub:model} is exactly $k$-to-one and commutes with the rotations of the socks. If a map $g\colon A\to B$ has the symmetric form that Steps 1--3 establish and no point has $mk$ preimages, then $g$ gives a fair choice.
+\end{itemize}
+The remaining parts were only checked by hand. These are the parts about models of set theory: the Jech--Sochor theorem, the forcing arguments for Theorems~\ref{thm:two} and~\ref{thm:main}, the results about $\HOD$ and $L(\R)$, and Section~\ref{sec:equiv}, whose content is that certain constructions need no choice. We know of no Lean library that contains permutation models, symmetric extensions or $\HOD$.
+
+\subsection*{Tests}
+Tests on finite instances support an argument but do not prove it.
+\begin{itemize}
 \item \emph{Theorem~\ref{thm:upper}.} The rounding argument was tested on more than $100\,000$ random instances.
 \item \emph{Lemma~\ref{lem:nofair}.} The combination of strategies was tested by solving all games for $2050$ random winning sets at finite depth.
 \item \emph{Lemma~\ref{lem:extend}.} The rule for components with cycles was tested on $400$ random graphs.
+\item \emph{Proposition~\ref{prop:types}.} The construction of $g$ was tested on $6750$ random finite maps~$f$.
 \end{itemize}
-
-Theorem~\ref{thm:two}, Lemma~\ref{lem:nonew} and the rest of Section~\ref{sec:main} were only checked by hand. Tests on finite instances support an argument but do not prove it.
 
 \section{Open questions}
 
 \begin{question}
-Can the assumption in Theorem~\ref{thm:main} be weakened to the consistency of $\ZF$? By Theorem~\ref{thm:two} it can for $n=m=2$.
+\label{q:strength}
+Can the assumption in Theorem~\ref{thm:main} be weakened to the consistency of $\ZF$? By Theorem~\ref{thm:equiv} this asks whether $\ZF$ alone proves that some $Y_{n,m}$ with $n,m\ge2$ has a fair choice. By Theorem~\ref{thm:two} it does not for $n=m=2$.
 \end{question}
 
 \begin{question}
@@ -464,6 +539,9 @@ P.~G. Doyle and J.~H. Conway, \emph{Division by three}, preprint, 1994, \href{ht
 
 \bibitem{DoyleQiu}
 P.~G. Doyle and C.~Qiu, \emph{Division by four}, preprint, 2015, \href{https://arxiv.org/abs/1504.01402}{arXiv:1504.01402}.
+
+\bibitem{GrebikVidnyanszky}
+J.~Greb\'ik and Z.~Vidny\'anszky, \emph{Ramsey, expanders, and Borel chromatic numbers}, preprint, 2022, \href{https://arxiv.org/abs/2205.01839}{arXiv:2205.01839}.
 
 \bibitem{HuShen}
 X.~Hu and G.~Shen, \emph{Boundedly finite-to-one functions}, Logic Journal of the IGPL (2025), \href{https://doi.org/10.1093/jigpal/jzae130}{doi:10.1093/jigpal/jzae130}, \href{https://arxiv.org/abs/2407.10183}{arXiv:2407.10183}.

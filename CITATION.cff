@@ -6,7 +6,7 @@ authors:
   - family-names: Zheng
     given-names: Shaolun
 date-released: "2026-12-29"
-version: "0.2.0"
+version: "0.3.0"
 url: "https://github.com/shaolunzheng/zf-division"
 license:
   - Apache-2.0

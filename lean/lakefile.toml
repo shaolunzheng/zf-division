@@ -1,6 +1,6 @@
 name = "ZFDivision"
-version = "0.1.0"
-description = "Core of the counterexample to dividing at-most-k-to-one maps without choice"
+version = "0.3.0"
+description = "Combinatorial parts of the paper on dividing at-most-k-to-one maps without choice"
 keywords = ["math", "set theory", "axiom of choice"]
 defaultTargets = ["ZFDivision"]
 
